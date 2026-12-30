@@ -74,7 +74,7 @@ const INTRO=[
  'En el portal, tres figuritas miran la estrella. Y entonces… ¡CHAS!',
  '¡Ángela! ¡Rocío! Somos los Cotes Magos y os traemos regalos…',
  '…pero los hemos escondido por toda la casa. ¿Nos ayudáis a encontrarlos?'];
-const Q=new URLSearchParams(location.search),PRUEBA=Q.has('prueba'),KEY='gincana-cotes-'+(PRUEBA?'prueba':'reyes'),nuevo=()=>({v:'portada',i:0,n:0,modo:1,listas:[0,0],quien:[null,null],ay:0,txt:['',''],paso:0,sitio:'',mapa:0,velo:'',g:0,p:0,clk:[0,0,0],lleva:0,solo:0});
+const Q=new URLSearchParams(location.search),PRUEBA=Q.has('prueba'),KEY='gincana-cotes-'+(PRUEBA?'prueba':'reyes'),nuevo=()=>({v:'portada',i:0,n:0,modo:1,listas:[0,0],quien:[null,null],ay:0,txt:['',''],paso:0,sitio:'',mapa:0,velo:'',g:0,p:0,clk:[0,0,0],lleva:0,solo:0,z:0});
 let S=nuevo();
 try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&g.v)S={...nuevo(),...g,velo:''}}catch{}
 const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -112,7 +112,7 @@ reglas:()=>svg(ART.red+nieve())+tit(66,40,'CÓMO SE JUEGA')+`<div style="positio
  ].map(r=>`<div class="reg">${r[0]}<span>${r[1]}</span></div>`).join('')}</div>`+btn('modo','¡ENTENDIDO!',75,766,240,'v')+son(),
 modo:()=>svg(ART.viol+suelo(660)+nena(1,100,640,1.05)+nena(0,290,640,1.05,.6)+cote(1,195,655,.8,.3)+nieve())+tit(90,42,'¿CÓMO JUGÁIS?')+btn('uno','CON UN MÓVIL',45,186,300,'a')+btn('dos','CON DOS MÓVILES',45,266,300,'z')+`<div class="boc" style="left:45px;right:45px;top:356px;--p:44%">Con dos móviles vais siempre a la vez: si una acierta, ¡avanzáis las dos!</div>`+son(),
 listas:k=>{const q=S.quien[k],o=S.quien[1-k];return svg(ART.viol+suelo(690)+cote(k?2:0,195,656,.8)+nieve())+tit(84,46,'¿QUIÉN ERES?')+[1,0].map(i=>`<button class="pj ${q===i?'mia':o===i?'otra':''}" data-a="soy${i}" ${o===i||S.listas[k]?'disabled':''} aria-pressed="${q===i}" style="left:${i?21:203}px"><svg width="156" height="178" viewBox="-78 -170 156 178">${ART.nena[i]}</svg><span>${NOM[i]}</span></button>`).join('')
- +`<div class="boc" style="left:24px;right:24px;top:462px;--p:44%;font-size:19px">${S.listas[k]?`¡Estupendo, ${NOM[q]}! Falta que ${NOM[1-q]} esté lista…`:q==null?'Toca tu personaje. Empezáis las dos a la vez.':`¡Hola, ${NOM[q]}! Pulsa «¡Lista!» para empezar.`}</div>`+btn('lista',S.listas[k]?'ESPERANDO…':'¡LISTA!',75,752,240,'v',q==null||S.listas[k]?'disabled':'')+(S.listas[k]&&Date.now()-RED.espera>2e4?`<button class="mini" data-a="solo" style="top:704px;left:85px;width:220px">Empezar sin esperar</button>`:'')+son()},
+ +`<div class="boc" style="left:24px;right:24px;top:462px;--p:44%;font-size:19px">${S.listas[k]?`¡Estupendo, ${NOM[q]}! Falta que ${NOM[1-q]} esté lista…`:q==null?'Toca tu personaje. Empezáis las dos a la vez.':`¡Hola, ${NOM[q]}! Pulsa «¡Lista!» para empezar.`}</div>`+btn('lista',S.listas[k]?'ESPERANDO…':'¡LISTA!',75,752,240,'v',q==null||S.listas[k]?'disabled':'')+(S.listas[k]&&Date.now()-RED.espera>2e4?`<button class="mini" data-a="solo" style="top:704px;left:85px;width:220px">Empezar sin esperar</button>`:'')+'<button class="mini" data-a="atras" style="left:14px">Volver</button>'+son()},
 intro:()=>{const i=S.i,d=[ART.night+`<circle class="luz" cx="195" cy="168" r="90" fill="url(#g)"/>`+suelo(640)+g(195,640,2.9,ART.tree)+nieve(),
   ART.night+ART.belen+`<circle class="luz" cx="195" cy="262" r="80" fill="url(#g)"/>`+[0,1,2].map(j=>g(78+j*117,628+(j%2?18:0),.8,ART.cote[j])).join(''),
   ART.gold+suelo(640)+cote(1,195,480,1.15,.5)+cote(0,84,590,1.05)+cote(2,306,590,1.05,1),
@@ -124,7 +124,7 @@ pista:k=>{const p=P[S.n];return svg((S.paso?ART.green:ART.red)+P.map((_,i)=>g(86
   +(S.paso?`<div id="cajas${k}" style="position:absolute;left:24px;top:566px;width:342px"><p style="margin:0;color:#fff;text-align:center;font-size:18px">Escribid lo que pone en cada regalo</p><div style="position:relative;margin-top:4px"><label class="caja" style="left:0"><svg width="34" height="30" viewBox="-54 -164 108 94" style="vertical-align:middle">${ART.nenaS[1]}</svg> Rocío<input id="a${k}" data-k="0" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" enterkeyhint="next"></label><label class="caja" style="right:0"><svg width="34" height="30" viewBox="-54 -164 108 94" style="vertical-align:middle">${ART.nenaS[0]}</svg> Ángela<input id="b${k}" data-k="1" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" enterkeyhint="done"></label></div></div>`
    :`<div id="cajas${k}" style="position:absolute;left:24px;top:572px;width:342px"><label class="lista">¿Dónde están los regalos?<select id="s${k}"><option value="">Elegid una estancia…</option>${SITIOS.map(([g,o])=>`<optgroup label="${g}">${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</optgroup>`).join('')}</select></label></div>`)
   +`<p class="abs aviso" role="status" style="top:694px;color:#fff;font-size:18px"></p>`+btn('ayuda','AYUDA',24,750,140,'a')+btn(S.paso?'ver':'lugar',S.paso?'¡COMPROBAR!':'¡ES AQUÍ!',178,750,188,'v')
-  +(S.mapa?`<div style="position:absolute;inset:0">${svg(ART.night+mapa(S.n)+suelo(690)+cote(p.r,192,752,.55))}${tit(38,40,'VUESTRA CASA')}<p class="abs" style="top:86px;color:#fff;font-size:18px">${S.n?`Habéis descubierto ${S.n} de 9`:'Aún no habéis descubierto nada'}</p>${btn('mapa','VOLVER',245,762,125,'z')}<button class="mini" data-a="cambia" style="top:772px;left:14px;font-size:15px">¿1 o 2 móviles?</button></div>`:'')
+  +(S.mapa?`<div style="position:absolute;inset:0">${svg(ART.night+mapa(S.n)+suelo(690)+cote(p.r,192,752,.55))}${tit(38,40,'VUESTRA CASA')}<p class="abs" style="top:86px;color:#fff;font-size:18px">${S.n?`Habéis descubierto ${S.n} de 9`:'Aún no habéis descubierto nada'}</p>${btn('mapa','VOLVER',245,762,125,'z')}<button class="mini" data-a="cambia" style="top:722px;left:14px;font-size:15px">¿1 o 2 móviles?</button><button class="mini" data-a="borra" style="top:774px;left:14px;font-size:15px">Empezar de cero</button>${S.mapa===2?`<div class="velo"><div role="alertdialog" aria-label="Empezar de cero"><div class="t" style="font-size:30px;color:#c9262f">¿EMPEZAR DE CERO?</div>Se borra todo lo que lleváis descubierto${S.modo===2?', en los dos móviles':''}.<button class="btn v" data-a="noborra">NO, SEGUIR JUGANDO</button><button class="mini" data-a="siborra" style="position:static;margin-top:16px">Sí, borrar y empezar</button></div></div>`:''}</div>`:'')
   +(S.velo?`<div class="velo"><div role="dialog" aria-label="Ayuda"><div class="t" style="font-size:30px;color:${COL[p.r]}">${S.ay>1?'EL SITIO':'UNA AYUDITA'}</div>${S.ay>1?p.s:p.a}${S.ay<2?'<button class="btn a" data-a="ayuda2">DECIDNOS EL SITIO</button>':''}<button class="btn v" data-a="cierra">VOLVER A LA PISTA</button></div></div>`:'')},
 acierto:()=>{const p=P[S.n];return svg(ART.gold+ART.burst+confeti()+suelo(650)+`<g class="pum"><rect x="105" y="300" width="180" height="196" rx="18" fill="#fff8ec" stroke="#1d1630" stroke-width="5"/>${obj(p.o,118,312,154,172)}</g>`+cote(p.r,195,606,.66)+nena(1,82,655,.86,.2)+nena(0,308,655,.86,.7)+g(138,668,.8,ART.g2,'pum')+g(252,668,.8,ART.g1,'pum'))
   +`<div style="transform:rotate(-5deg);position:absolute;inset:0;height:240px">${tit(94,58,'¡TACHÁN!')}${tit(158,30,p.w.join(S.n===8?' ':''),'b')}</div>`
@@ -172,13 +172,18 @@ const RED={cs:[],yo:(()=>{let i;try{i=sessionStorage.getItem('gc');}catch{}i=i||
     c.on('connect',()=>{c.subscribe(this.base+'+');this.manda()});c.on('error',()=>{});c.on('message',(t,m,k)=>{try{this.oye(t.slice(this.base.length),m.toString(),k.retain)}catch{}});return c})};
    self.mqtt?s.onload():document.head.append(s)},
  para(){const q=S.quien[0];this.cs.forEach(c=>{if(c.connected&&q!=null)c.publish(this.base+q,'',{retain:true});c.end(false)});this.cs=[];this.otro=null;this.visto=0},
- reinicia(){this.cs.forEach(c=>{if(c.connected){[0,1].forEach(q=>c.publish(this.base+q,'',{retain:true}));c.publish(this.base+'r',this.yo)}});this.para()},
+ vacia(z){this.para();S={...nuevo(),z};pinta()},
+ reinicia(){const z=Math.max(Date.now(),S.g,S.z)+1;this.cs.forEach(c=>{if(c.connected){[0,1].forEach(q=>c.publish(this.base+q,'',{retain:true}));c.publish(this.base+'r',JSON.stringify({c:this.yo,z}))}});this.vacia(z)},
  di(){if(!this.activa())return;this.abre();if(!this.pend)this.pend=setTimeout(()=>{this.pend=0;this.manda()},120)},
- manda(){if(!this.activa()||S.quien[0]==null)return;const m=JSON.stringify({g:S.g,c:this.yo,l:S.listas[0],p:S.p,k:S.clk,s:S.sitio,x:S.txt,t:Date.now()});this.cs.forEach(c=>c.connected&&c.publish(this.base+S.quien[0],m,{retain:true}))},
+ manda(){if(!this.activa()||S.quien[0]==null)return;const m=JSON.stringify({g:S.g,c:this.yo,l:S.listas[0],p:S.p,z:S.z,k:S.clk,s:S.sitio,x:S.txt,t:Date.now()});this.cs.forEach(c=>c.connected&&c.publish(this.base+S.quien[0],m,{retain:true}))},
  toca(i){S.clk[i]=Math.max(...S.clk)+1;this.di()},
- oye(q,txt,ret){if(!this.activa())return;if(q==='r'){if(PRUEBA&&txt!==this.yo){this.para();S=nuevo();pinta()}return}
+ vale:z=>Number.isFinite(z)&&z>0&&z<Date.now()+36e5,
+ oye(q,txt,ret){if(!this.activa())return;if(q==='r'){const m=JSON.parse(txt);if(m.c!==this.yo&&this.vale(m.z)&&m.z>S.g)this.vacia(m.z);return}
    q=+q;if(!txt||(q!==0&&q!==1))return;const m=JSON.parse(txt);if(m.c===this.yo||!Number.isInteger(m.p)||m.p<0||m.p>FIN||!Number.isFinite(m.g)||!Array.isArray(m.k)||!Array.isArray(m.x))return;
    if(ret&&Math.abs(Date.now()-m.t)>9e4)return; // resto de una partida vieja
+   // z = cuándo se borró la última partida: lo que empezó antes ya no cuenta, aunque ese móvil estuviera sin conexión
+   if(m.p>0&&m.g<S.z)return;
+   if(this.vale(m.z)&&m.z>S.z){if(S.p>0&&S.g<m.z){this.vacia(m.z);return}S.z=m.z;if(S.g&&S.g<m.z)S.g=m.z+1}
    if(q===S.quien[0]){if(S.v==='listas'&&!S.listas[0]&&!ret&&this.yo<m.c){S.quien[0]=null;pinta()}else if(S.v==='listas'&&m.l&&S.listas[0]&&!ret&&this.yo<m.c){S.quien[0]=null;S.listas[0]=0;pinta()}else if(S.v!=='listas')return;if(S.quien[0]!=null)return}
    m.q=q;this.otro=m;this.visto=Date.now();
    if(S.v==='listas'){if(m.p>=FIN)return;const antes=S.quien[1]+'/'+S.listas[1];S.quien[1]=q;S.listas[1]=m.l?1:0;if(antes!==S.quien[1]+'/'+S.listas[1])pinta();this.mira()}
@@ -221,18 +226,18 @@ function lugar(){const p=P[S.n];if(S.sitio===p.l){va({paso:1,velo:'',mapa:0,txt:
 function comprueba(){const p=P[S.n],a=limpia(S.txt[0]),b=limpia(S.txt[1]),w=p.w.join('');
   if(a+b===w||b+a===w){va({v:'acierto',velo:'',mapa:0});return}
   falla(a&&b?'¡Uy! Esa palabra no abre la pista':'Faltan las dos mitades')}
-const A={jugar(){va({v:'reglas'})},modo:()=>va({v:'modo'}),uno:()=>{RED.para();S.modo=1;S.lleva>0?va(deP(S.lleva)):va({v:'intro',i:0})},dos:()=>va({modo:2,v:'listas',listas:[0,0],quien:[null,null],g:0,p:0,solo:0}),cambia(){S.lleva=aP();RED.para();va({v:'modo',modo:1,mapa:0,velo:''})},solo(){S.solo=1;empieza(Math.max(1,S.lleva))},
+const A={jugar(){va({v:'reglas'})},modo:()=>va({v:'modo'}),uno:()=>{RED.para();S.modo=1;S.lleva>0?va(deP(S.lleva)):va({v:'intro',i:0})},dos:()=>va({modo:2,v:'listas',listas:[0,0],quien:[null,null],g:0,p:0,solo:0}),cambia(){S.lleva=aP();RED.para();va({v:'modo',modo:1,mapa:0,velo:''})},atras(){RED.para();va({v:'modo',modo:1})},borra:()=>{S.mapa=2;pinta()},noborra:()=>{S.mapa=1;pinta()},siborra:()=>RED.reinicia(),solo(){S.solo=1;empieza(Math.max(1,S.lleva))},
  soy0:k=>soy(k,0),soy1:k=>soy(k,1),lista:k=>lista(k),intro:()=>S.i<3?va({i:S.i+1}):A.saltar(),saltar:()=>va({v:'pista',n:0,ay:0,paso:0,sitio:'',txt:['','']}),
  mapa:()=>va({mapa:S.mapa?0:1}),ayuda:()=>va({ay:Math.max(1,S.ay),velo:1}),ayuda2:()=>va({ay:2}),cierra:()=>va({velo:''}),ver:comprueba,lugar,
- alplano:()=>va({v:'plano'}),sigue:()=>S.n<8?va({v:'pista',n:S.n+1,ay:0,paso:0,sitio:'',txt:['','']}):va({v:'final'}),otra:()=>{RED.para();S=nuevo();pinta()},musica(){M.quiere=!M.quiere;M.pon(M.quiere);pinta()}};
-function soy(k,i){if(S.quien[1]!==i){S.quien[0]=i;S.g=S.g||Date.now();pinta();RED.di()}}
+ alplano:()=>va({v:'plano'}),sigue:()=>S.n<8?va({v:'pista',n:S.n+1,ay:0,paso:0,sitio:'',txt:['','']}):va({v:'final'}),otra:()=>{RED.para();S={...nuevo(),z:S.z};pinta()},musica(){M.quiere=!M.quiere;M.pon(M.quiere);pinta()}};
+function soy(k,i){if(S.quien[1]!==i){S.quien[0]=i;S.g=S.g||Math.max(Date.now(),S.z+1);pinta();RED.di()}}
 function lista(){if(S.quien[0]==null)return;S.listas[0]=1;RED.espera=Date.now();pinta();RED.di();RED.mira()}
 mesa.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){despierta();if(M.quiere&&!M.on&&b.dataset.a!=='musica')M.pon(true);A[b.dataset.a](marcos.indexOf(b.closest('.marco')))}});
 mesa.addEventListener('input',e=>{const k=e.target.dataset.k;if(e.target.matches('select')){S.sitio=e.target.value;RED.toca(0);mesa.querySelectorAll('select').forEach(i=>i.value=S.sitio);guarda();return}S.txt[k]=e.target.value;RED.toca(1+ +k);mesa.querySelectorAll(`input[data-k="${k}"]`).forEach(i=>i!==e.target&&(i.value=e.target.value));guarda()});
 mesa.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k){e.preventDefault();e.target.dataset.k==='0'?e.target.closest('.movil').querySelector('[data-k="1"]').focus():comprueba()}});
 document.getElementById('rellena').onclick=()=>va(S.paso?{txt:[...P[S.n].w]}:{sitio:P[S.n].l});
 document.getElementById('salto').onclick=()=>{if(M.quiere&&!M.on)M.pon(true);S.v==='acierto'?A.alplano():S.v==='plano'?A.sigue():va({v:'acierto',velo:'',mapa:0})};
-document.getElementById('cero').onclick=()=>{RED.reinicia();S=nuevo();pinta()};
+document.getElementById('cero').onclick=()=>RED.reinicia();
 document.getElementById('panel').hidden=!PRUEBA;
 pinta();RED.late();
 }
